@@ -6,6 +6,6 @@
             { "source": "/playground", "run": { "serviceId": "pxml-playground", "region": "europe-west2" } },
             { "source": "/playground/**", "run": { "serviceId": "pxml-playground", "region": "europe-west2" } }
         ],
-        "site": "pxml"
+        "site": "pxml-junaid"
     }
 }

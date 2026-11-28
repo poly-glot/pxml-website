@@ -5,7 +5,7 @@ concurrency:
 env:
   AR_REPO: firebase-cloud
   CLOUD_RUN_SERVICE: pxml-playground
-  FIREBASE_SITE_ID: pxml
+  FIREBASE_SITE_ID: pxml-junaid
   GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
   GCP_REGION: europe-west2
   PXML_VERSION: 0.1.0

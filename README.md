@@ -2,7 +2,8 @@
 
 The website for pxml, served at https://pxml.junaid.guru.
 
-- `public/` is the static site. The homepage is a placeholder for now.
+- `public/` is the static site: `index.html`, styles in `css/` (tokens, base, components, home, sky), ES modules in
+  `js/` (one per behaviour, wired by `main.js`) and example thumbnails in `images/examples/`.
 - `/playground` is the pxml playground. Firebase Hosting passes it to a Cloud Run service that runs the released
   `ghcr.io/poly-glot/pxml` image.
 - Releases of the `pxml` binaries are published on this repository's Releases page.

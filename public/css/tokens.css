@@ -1,0 +1,37 @@
+:root {
+    --black: #0b0b0f;
+    --body: #3a3d4a;
+    --code-attribute: #ff8fc4;
+    --code-background: #0b0b0f;
+    --code-dim: #6c6f7d;
+    --code-string: #ffe27a;
+    --code-tag: #6fd3f5;
+    --code-text: #e9e9ef;
+    --cover-cyan: #d6eff9;
+    --cover-grey: #e6e8f1;
+    --cover-magenta: #fbe0ee;
+    --cover-yellow: #fff1bf;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --font-sans: "Poppins", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+    --grid-step: 141px;
+    --guide: rgb(11 11 15 / 6%);
+    --gutter: max(16px, 2.5vw);
+    --hairline: #cdd1dc;
+    --magenta: #d1007a;
+    --muted: #7a7d8c;
+    --page: #eef0f6;
+    --radius-card: 16px;
+    --radius-control: 8px;
+    --radius-section: 20px;
+    --rule: #dfe2ec;
+    --section-space: 120px;
+    --white: #ffffff;
+    color-scheme: light;
+}
+
+@media (max-width: 760px) {
+    :root {
+        --section-space: 80px;
+    }
+}

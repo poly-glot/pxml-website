@@ -43,7 +43,15 @@ jobs:
           echo "name=$target" >> "$GITHUB_OUTPUT"
       - name: Deploy the playground to Cloud Run
         run: |
+          set -eu
+          describe() { gcloud run services describe "$CLOUD_RUN_SERVICE" --region "$GCP_REGION" --format "$1"; }
+          urls="$(describe 'value(status.url)') $(describe 'value(metadata.annotations."run.googleapis.com/urls")')"
+          hosts=$(echo "$urls" | grep -oE 'https://[A-Za-z0-9.-]+' | sed 's#https://##' | sort -u)
+          args="pxml-playground,examples,--bind,0.0.0.0,--base-path,/playground,--pdf-seconds,55,--no-system-files"
+          args="$args,--host,pxml.junaid.guru,--host,$FIREBASE_SITE_ID.web.app,--host,$FIREBASE_SITE_ID.firebaseapp.com"
+          for host in $hosts; do args="$args,--host,$host"; done
           gcloud run deploy "$CLOUD_RUN_SERVICE" \
+            --args "$args" \
             --image "${{ steps.image.outputs.name }}" \
             --platform managed \
             --quiet \

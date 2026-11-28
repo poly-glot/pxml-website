@@ -10,7 +10,9 @@ The website for pxml, served at https://pxml.junaid.guru.
 ## Deploy
 
 A push to `main` deploys. The workflow copies the image named by `PXML_VERSION` in `.github/workflows/deploy.yml` into
-Artifact Registry, deploys it to Cloud Run, and then deploys `public/` to Firebase Hosting.
+Artifact Registry, deploys it to Cloud Run, and then deploys `public/` to Firebase Hosting. The Cloud Run deploy also
+passes the playground its arguments: the base path `/playground`, a 55-second limit on PDF builds, and the host names it
+answers to, which are the public names and the service's own Cloud Run names.
 
 To ship a new pxml release, change `PXML_VERSION` and push.
 

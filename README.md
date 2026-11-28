@@ -1,0 +1,19 @@
+# pxml-website
+
+The website for pxml, served at https://pxml.junaid.guru.
+
+- `public/` is the static site. The homepage is a placeholder for now.
+- `/playground` is the pxml playground. Firebase Hosting passes it to a Cloud Run service that runs the released
+  `ghcr.io/poly-glot/pxml` image.
+- Releases of the `pxml` binaries are published on this repository's Releases page.
+
+## Deploy
+
+A push to `main` deploys. The workflow copies the image named by `PXML_VERSION` in `.github/workflows/deploy.yml` into
+Artifact Registry, deploys it to Cloud Run, and then deploys `public/` to Firebase Hosting.
+
+To ship a new pxml release, change `PXML_VERSION` and push.
+
+The Cloud Run service, the Hosting site, the custom domain and the deploy identity are defined in the `firebase-cloud`
+repository. The workflow needs two repository secrets from it, `WIF_PROVIDER` and `GCP_SA_EMAIL`, and one repository
+variable, `GCP_PROJECT_ID`.

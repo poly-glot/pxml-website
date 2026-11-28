@@ -1,0 +1,74 @@
+concurrency:
+  cancel-in-progress: false
+  group: deploy
+
+env:
+  AR_REPO: firebase-cloud
+  CLOUD_RUN_SERVICE: pxml-playground
+  FIREBASE_SITE_ID: pxml
+  GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+  GCP_REGION: europe-west2
+  PXML_VERSION: 0.1.0
+
+jobs:
+  deploy:
+    environment:
+      name: production
+      url: https://pxml.junaid.guru
+    name: Deploy the playground and the site
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: google-github-actions/auth@v2
+        with:
+          service_account: ${{ secrets.GCP_SA_EMAIL }}
+          workload_identity_provider: ${{ secrets.WIF_PROVIDER }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - id: image
+        name: Copy the released image into Artifact Registry
+        run: |
+          set -eu
+          source="ghcr.io/poly-glot/pxml:$PXML_VERSION"
+          target="$GCP_REGION-docker.pkg.dev/$GCP_PROJECT_ID/$AR_REPO/$CLOUD_RUN_SERVICE:$PXML_VERSION"
+          gcloud auth configure-docker "$GCP_REGION-docker.pkg.dev" --quiet
+          docker pull --platform linux/amd64 "$source"
+          docker tag "$source" "$target"
+          docker push "$target"
+          echo "name=$target" >> "$GITHUB_OUTPUT"
+      - name: Deploy the playground to Cloud Run
+        run: |
+          gcloud run deploy "$CLOUD_RUN_SERVICE" \
+            --image "${{ steps.image.outputs.name }}" \
+            --platform managed \
+            --quiet \
+            --region "$GCP_REGION"
+      - name: Deploy the site to Firebase Hosting
+        run: npx firebase-tools@latest deploy --only hosting --project "$GCP_PROJECT_ID" --non-interactive
+      - name: Check the site and the playground answer
+        run: |
+          for attempt in $(seq 1 12); do
+            site=$(curl -s -o /dev/null -w '%{http_code}' "https://$FIREBASE_SITE_ID.web.app/")
+            playground=$(curl -s -o /dev/null -w '%{http_code}' "https://$FIREBASE_SITE_ID.web.app/playground/")
+            echo "attempt $attempt: site $site, playground $playground"
+            if [ "$site" = "200" ] && [ "$playground" = "200" ]; then exit 0; fi
+            sleep 15
+          done
+          exit 1
+    timeout-minutes: 20
+
+name: deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read

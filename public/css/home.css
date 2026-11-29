@@ -985,7 +985,92 @@
 }
 
 .compare__head {
-    margin-bottom: 48px;
+    margin-bottom: 40px;
+}
+
+.compare__switch {
+    display: grid;
+    gap: 14px;
+    justify-items: center;
+    margin-bottom: 56px;
+}
+
+.compare__switch-label {
+    color: var(--body);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.compare__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+.compare__options a {
+    align-items: center;
+    background: var(--white);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-control);
+    color: var(--body);
+    display: flex;
+    font-size: 0.92rem;
+    justify-content: center;
+    line-height: 1.25;
+    min-height: 44px;
+    padding: 10px 18px;
+    text-align: center;
+    transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.compare__options a:hover {
+    border-color: var(--black);
+    color: var(--black);
+}
+
+.compare__options a[aria-selected="true"] {
+    background: var(--black);
+    border-color: var(--black);
+    color: var(--white);
+}
+
+.compare__option {
+    display: grid;
+    gap: 40px;
+    scroll-margin-top: 140px;
+}
+
+.compare__option:focus-visible {
+    border-radius: var(--radius-section);
+    outline-offset: 8px;
+}
+
+.compare:not([data-ready]) .compare__option + .compare__option {
+    border-top: 1px solid var(--rule);
+    margin-top: 72px;
+    padding-top: 72px;
+}
+
+.compare[data-ready] .compare__option-name {
+    block-size: 1px;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+}
+
+.compare__title {
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+.compare__title strong {
+    font-weight: 600;
 }
 
 .compare__panel {
@@ -1013,13 +1098,15 @@
 .compare__name {
     align-items: baseline;
     display: flex;
+    flex-wrap: wrap;
     font: 400 2.6rem/1 var(--font-serif);
-    gap: 12px;
+    gap: 6px 12px;
     letter-spacing: 0;
+    margin: 0;
 }
 
 .compare__name span {
-    color: var(--muted);
+    color: var(--body);
     font: 400 0.9rem/1 var(--font-sans);
 }
 
@@ -1054,15 +1141,137 @@
     width: 13px;
 }
 
+.compare__table {
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    table-layout: fixed;
+    width: 100%;
+}
+
+.compare__table th,
+.compare__table td {
+    border-top: 1px solid var(--rule);
+    padding: 14px 24px 14px 0;
+    text-align: left;
+    vertical-align: top;
+}
+
+.compare__table thead :is(th, td) {
+    border-top: 0;
+    font: 400 1.6rem/1.1 var(--font-serif);
+    padding-block: 0 14px;
+}
+
+.compare__table tbody th {
+    font-weight: 500;
+}
+
+.compare__table td {
+    color: var(--body);
+    font-weight: 300;
+    text-wrap: pretty;
+}
+
+.compare__table code {
+    font-size: 0.86em;
+}
+
+.compare__corner {
+    width: 230px;
+}
+
+.compare__hint {
+    color: var(--body);
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 300;
+    line-height: 1.45;
+    margin-top: 4px;
+    text-wrap: pretty;
+}
+
 .compare__note {
-    color: var(--muted);
+    color: var(--body);
     font-size: 0.92rem;
     font-weight: 300;
-    margin-top: 22px;
     text-align: center;
 }
 
+.compare__sources summary {
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.compare__source-list {
+    color: var(--body);
+    display: grid;
+    font-size: 0.85rem;
+    font-weight: 300;
+    gap: 6px;
+    margin-top: 14px;
+    overflow-wrap: anywhere;
+}
+
+.compare__source-list a {
+    text-decoration: underline;
+    text-decoration-color: var(--hairline);
+    text-underline-offset: 3px;
+}
+
+.compare__source-list a:hover {
+    color: var(--black);
+    text-decoration-color: currentColor;
+}
+
+.compare__back {
+    justify-self: start;
+}
+
+.compare__footnote {
+    color: var(--body);
+    font-size: 0.85rem;
+    font-weight: 300;
+    margin: 56px auto 0;
+    max-width: 72ch;
+    text-align: center;
+}
+
+@media (scripting: enabled) {
+    .compare:not([data-ready]) .compare__option:not(:first-of-type):not(:target),
+    .compare:not([data-ready]):has(.compare__option:target) .compare__option:first-of-type:not(:target) {
+        display: none;
+    }
+}
+
 @media (max-width: 1080px) {
+    .compare__corner {
+        width: 170px;
+    }
+}
+
+@media (max-width: 760px) {
+    .compare__options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+    }
+
+    .compare__options a {
+        height: 100%;
+        padding-inline: 10px;
+    }
+
+    .compare__option {
+        gap: 24px;
+        scroll-margin-top: 200px;
+    }
+
+    .compare__option-head {
+        justify-items: start;
+        text-align: left;
+    }
+
     .compare__panel {
         grid-template-columns: 1fr;
     }
@@ -1070,6 +1279,69 @@
     .compare__column--other {
         border-left: 0;
         border-top: 1px solid var(--black);
+    }
+
+    .compare__list {
+        gap: 12px;
+    }
+
+    .compare__table,
+    .compare__table tbody,
+    .compare__table tr,
+    .compare__table th,
+    .compare__table td {
+        display: block;
+    }
+
+    .compare__table thead {
+        block-size: 1px;
+        clip-path: inset(50%);
+        display: block;
+        inline-size: 1px;
+        overflow: hidden;
+        position: absolute;
+        white-space: nowrap;
+    }
+
+    .compare__table tbody tr {
+        border-top: 1px solid var(--rule);
+        padding-block: 12px;
+    }
+
+    .compare__table tbody th,
+    .compare__table td {
+        border-top: 0;
+        padding: 0;
+    }
+
+    .compare__table td {
+        margin-top: 8px;
+    }
+
+    .compare__table td::before {
+        color: var(--body);
+        content: attr(data-column) / "";
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 500;
+        margin-bottom: 2px;
+    }
+
+    .compare__hint {
+        block-size: 1px;
+        clip-path: inset(50%);
+        inline-size: 1px;
+        overflow: hidden;
+        position: absolute;
+        white-space: nowrap;
+    }
+
+    .compare__note {
+        text-align: left;
+    }
+
+    .compare__footnote {
+        text-align: left;
     }
 }
 

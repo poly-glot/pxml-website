@@ -8,7 +8,7 @@ env:
   FIREBASE_SITE_ID: pxml-junaid
   GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
   GCP_REGION: europe-west2
-  PXML_VERSION: 0.1.0
+  PXML_VERSION: 0.1.1
 
 jobs:
   deploy:

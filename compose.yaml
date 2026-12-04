@@ -1,0 +1,29 @@
+name: pxml-website
+
+services:
+  playground:
+    command:
+      - pxml-playground
+      - examples
+      - --base-path
+      - /playground
+      - --bind
+      - 0.0.0.0
+      - --host
+      - localhost:${PORT:-8000}
+      - --host
+      - 127.0.0.1:${PORT:-8000}
+      - --no-system-files
+      - --pdf-seconds
+      - "55"
+    image: ghcr.io/poly-glot/pxml:${PXML_VERSION:?run ./start.sh first, it writes .env}
+
+  site:
+    depends_on:
+      - playground
+    image: nginx:1.29-alpine
+    ports:
+      - ${PORT:-8000}:80
+    volumes:
+      - ./dev/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./public:/usr/share/nginx/html:ro

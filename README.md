@@ -8,6 +8,13 @@ The website for pxml, served at https://pxml.junaid.guru.
   `ghcr.io/poly-glot/pxml` image.
 - Releases of the `pxml` binaries are published on this repository's Releases page.
 
+## Run it locally
+
+`./start.sh` runs the site and the playground in Docker at http://localhost:8000. nginx serves `public/` and passes
+`/playground` to the same pxml image the deploy uses, so the links between them work as they do live. The pxml version
+comes from `PXML_VERSION` in the deploy workflow, and the script writes it to `.env` so `docker compose logs`, `ps` and
+`down` work too. Edits to `public/` show on reload, because nothing is cached. Set `PORT` to use another port.
+
 ## Deploy
 
 A push to `main` deploys. The workflow copies the image named by `PXML_VERSION` in `.github/workflows/deploy.yml` into

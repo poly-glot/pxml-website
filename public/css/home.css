@@ -97,18 +97,14 @@
     flex: 1;
     flex-direction: column;
     gap: clamp(14px, 2.4svh, 24px);
+    justify-content: center;
     padding-bottom: clamp(14px, 2.6svh, 28px);
     padding-top: 20px;
     width: 100%;
 }
 
 .hero {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    justify-content: center;
-    padding: clamp(24px, 5.4svh, 80px) clamp(16px, 2.4vw, 32px);
-    text-align: center;
+    --module-rows: 4;
 }
 
 .hero__pill {
@@ -122,9 +118,10 @@
     font-size: 0.85rem;
     font-weight: 500;
     gap: 10px;
+    justify-content: center;
     line-height: 1;
-    margin-bottom: clamp(14px, 2.4svh, 24px);
-    padding: 6px 14px 6px 6px;
+    padding: 6px;
+    width: calc(var(--grid-step) + 1px);
 }
 
 .hero__colour-bar {
@@ -153,34 +150,6 @@
 
 .hero__colour-bar i:nth-child(4) {
     background: var(--black);
-}
-
-.hero__title {
-    font-size: clamp(2.1rem, min(4.8vw, 7svh), 4.6rem);
-    font-weight: 300;
-    letter-spacing: -0.035em;
-    line-height: 1.06;
-    text-wrap: balance;
-}
-
-.hero__lede {
-    font-size: clamp(1rem, 2.4svh, 1.125rem);
-    margin: clamp(12px, 2.4svh, 26px) auto clamp(16px, 3.4svh, 34px);
-    max-width: 68ch;
-}
-
-@media (max-width: 760px) {
-    .hero {
-        padding: 48px 16px;
-    }
-
-    .hero__title {
-        font-size: clamp(1.7rem, 8.2vw, 2.4rem);
-    }
-
-    .hero__title strong {
-        white-space: nowrap;
-    }
 }
 
 .doors {
@@ -1354,16 +1323,7 @@
 }
 
 .closing {
-    display: grid;
-    gap: 26px;
-    justify-items: center;
-    padding: 110px 24px;
-    text-align: center;
-}
-
-.closing__title {
-    font-size: clamp(2.2rem, 4.6vw, 3.8rem);
-    max-width: 16ch;
+    --module-rows: 5;
 }
 
 .command {

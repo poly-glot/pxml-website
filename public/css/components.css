@@ -141,7 +141,7 @@ a:hover .icon--arrow {
 }
 
 .frame--grid {
-    --registration-marks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='282' height='282'%3E%3Cg fill='none' stroke='%230b0b0f' stroke-opacity='.22'%3E%3Ccircle cx='141' cy='141' r='4'/%3E%3Cpath d='M141 133v16M133 141h16'/%3E%3C/g%3E%3C/svg%3E") 0 0 / calc(var(--grid-step) * 2) calc(var(--grid-step) * 2);
+    --grid-line: var(--guide) 0.5px, transparent 0.5px, transparent calc(var(--grid-step) - 0.5px), var(--guide) calc(var(--grid-step) - 0.5px);
 }
 
 .frame--grid::before,
@@ -154,15 +154,81 @@ a:hover .icon--arrow {
 
 .frame--grid::before {
     background:
-        var(--registration-marks),
-        linear-gradient(var(--guide) 1px, transparent 1px) 0 0 / var(--grid-step) var(--grid-step),
-        linear-gradient(90deg, var(--guide) 1px, transparent 1px) 0 0 / var(--grid-step) var(--grid-step);
+        linear-gradient(var(--grid-line)) 0 0 / var(--grid-step) var(--grid-step),
+        linear-gradient(90deg, var(--grid-line)) 0 0 / var(--grid-step) var(--grid-step);
     inset: 0;
 }
 
 .frame--grid::after {
-    background: var(--registration-marks);
-    inset: var(--grid-step) 0 0 var(--grid-step);
+    --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cg fill='none' stroke='%230b0b0f' stroke-opacity='.22'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 4v16M4 12h16'/%3E%3C/g%3E%3C/svg%3E");
+    --mark-span: calc(var(--grid-step) * -2 + 24px);
+    background:
+        var(--mark) left top / 24px no-repeat,
+        var(--mark) right top / 24px no-repeat,
+        var(--mark) left bottom / 24px no-repeat,
+        var(--mark) right bottom / 24px no-repeat;
+    height: calc(round(up, 100%, var(--grid-step)) + var(--mark-span));
+    inset: calc(var(--grid-step) - 12px) auto auto calc(var(--grid-step) - 12px);
+    width: calc(round(up, 100%, var(--grid-step)) + var(--mark-span));
+}
+
+.wrap--modules {
+    max-width: calc(var(--grid-step) * 9 + 2px + 2 * var(--gutter));
+}
+
+.frame--modules {
+    align-items: center;
+    container-type: inline-size;
+    display: grid;
+    grid-template-rows: repeat(var(--module-rows), var(--grid-step));
+    justify-items: center;
+    padding: 0 calc(var(--grid-step) / 2);
+    text-align: center;
+}
+
+.frame--modules .lede {
+    line-height: calc(var(--grid-step) / 5);
+    max-width: calc(var(--grid-step) * 5);
+}
+
+.display-title {
+    font-size: min(3.625rem, 5.5cqi);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    line-height: calc(var(--grid-step) / 2);
+}
+
+.display-title span {
+    display: block;
+}
+
+@media (width > 760px) {
+    .wrap--modules > * {
+        align-self: center;
+        margin-inline: auto;
+        width: calc(round(down, 100% - 2px + var(--grid-step), var(--grid-step) * 2) - var(--grid-step) + 2px);
+    }
+}
+
+@media (max-width: 760px) {
+    .frame--modules {
+        grid-template-rows: none;
+        padding: 48px 16px;
+        row-gap: 24px;
+    }
+
+    .frame--modules .lede {
+        line-height: 1.65;
+    }
+
+    .display-title {
+        font-size: clamp(1.7rem, 8.2vw, 2.4rem);
+        line-height: 1.1;
+    }
+
+    .display-title strong {
+        white-space: nowrap;
+    }
 }
 
 .window-dots {
